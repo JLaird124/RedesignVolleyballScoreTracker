@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VolleyballGameManager.src.view.RotationPage"
+             BackgroundColor="#0B6FA4"
+             Shell.NavBarIsVisible="False"
+             Title="Match">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="ServeBall" TargetType="Label">
+                <Setter Property="Text" Value="🏐"/>
+                <Setter Property="FontSize" Value="18"/>
+                <Setter Property="ZIndex" Value="99"/>
+            </Style>
+
+            <Style x:Key="PlayerCircle" TargetType="Frame">
+                <Setter Property="WidthRequest" Value="52"/>
+                <Setter Property="HeightRequest" Value="52"/>
+                <Setter Property="CornerRadius" Value="26"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="HasShadow" Value="False"/>
+                <Setter Property="BackgroundColor" Value="#2B2B2B"/>
+            </Style>
+
+            <Style x:Key="PlayerCircleLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="#EDEDED"/>
+                <Setter Property="FontSize" Value="18"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="HorizontalTextAlignment" Value="Center"/>
+                <Setter Property="VerticalTextAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="SmallDot" TargetType="Frame">
+                <Setter Property="WidthRequest" Value="10"/>
+                <Setter Property="HeightRequest" Value="10"/>
+                <Setter Property="CornerRadius" Value="5"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="HasShadow" Value="False"/>
+                <Setter Property="BackgroundColor" Value="#EDEDED"/>
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*,Auto"
+          Padding="18"
+          RowSpacing="16">
+
+        <Grid Grid.Row="0"
+              HorizontalOptions="Fill"
+              VerticalOptions="Fill">
+
+            <Border BackgroundColor="#FF9A00"
+                    Stroke="#111111"
+                    StrokeThickness="3"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="18"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    WidthRequest="340"
+                    HeightRequest="560">
+
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                    RowSpacing="18"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Fill">
+
+
+                    <Grid Grid.Row="0"
+          ColumnDefinitions="Auto,Auto,Auto"
+          ColumnSpacing="34"
+          HorizontalOptions="Center">
+                    
+                        <Grid Grid.Column="0" WidthRequest="52" HeightRequest="52">
+                            <Frame Style="{StaticResource PlayerCircle}">
+                                <Label Text="{Binding State.E4}" Style="{StaticResource PlayerCircleLabel}" />
+                            </Frame>
+
+                            <Label Style="{StaticResource ServeBall}"
+                   IsVisible="{Binding State.ShowAwayServeBall}"
+                   HorizontalOptions="End"
+                   VerticalOptions="Start"
+                   Margin="0,-6,-6,0" />
+                        </Grid>
+
+                        <Frame Grid.Column="1" Style="{StaticResource PlayerCircle}">
+                            <Label Text="{Binding State.E3}" Style="{StaticResource PlayerCircleLabel}" />
+                        </Frame>
+
+                        <Frame Grid.Column="2" Style="{StaticResource PlayerCircle}">
+                            <Label Text="{Binding State.E2}" Style="{StaticResource PlayerCircleLabel}" />
+                        </Frame>
+                    </Grid>
+
+
+                    <Grid Grid.Row="2"
+          ColumnDefinitions="Auto,Auto,Auto"
+          ColumnSpacing="34"
+          HorizontalOptions="Center">
+                        <Frame Style="{StaticResource PlayerCircle}">
+                            <Label Text="{Binding State.E5}" Style="{StaticResource PlayerCircleLabel}" />
+                        </Frame>
+                        <Frame Grid.Column="1" Style="{StaticResource PlayerCircle}">
+                            <Label Text="{Binding State.E6}" Style="{StaticResource PlayerCircleLabel}" />
+                        </Frame>
+                        <Frame Grid.Column="2" Style="{StaticResource PlayerCircle}">
+                            <Label Text="{Binding State.E1}" Style="{StaticResource PlayerCircleLabel}" />
+                        </Frame>
+                    </Grid>
+
+                    <BoxView Grid.Row="3" HeightRequest="2" BackgroundColor="#F6E3C6" HorizontalOptions="Fill" />
+
+                    <Grid Grid.Row="4"
+          ColumnDefinitions="Auto,Auto,Auto"
+          ColumnSpacing="34"
+          HorizontalOptions="Center">
+                        <Frame Style="{StaticResource PlayerCircle}">
+                            <Label Text="{Binding State.P4}" Style="{StaticResource PlayerCircleLabel}" />
+                        </Frame>
+                        <Frame Grid.Column="1" Style="{StaticResource PlayerCircle}">
+                            <Label Text="{Binding State.P3}" Style="{StaticResource PlayerCircleLabel}" />
+                        </Frame>
+                        <Frame Grid.Column="2" Style="{StaticResource PlayerCircle}">
+                            <Label Text="{Binding State.P2}" Style="{StaticResource PlayerCircleLabel}" />
+                        </Frame>
+                    </Grid>
+
+                    
+
+                    <Grid Grid.Row="6"
+      ColumnDefinitions="Auto,Auto,Auto"
+      ColumnSpacing="34"
+      HorizontalOptions="Center">
+
+                        <Frame Grid.Column="0" Style="{StaticResource PlayerCircle}">
+                            <Label Text="{Binding State.P5}" Style="{StaticResource PlayerCircleLabel}" />
+                        </Frame>
+
+                        <Frame Grid.Column="1" Style="{StaticResource PlayerCircle}">
+                            <Label Text="{Binding State.P6}" Style="{StaticResource PlayerCircleLabel}" />
+                        </Frame>
+
+                        <Grid Grid.Column="2" WidthRequest="52" HeightRequest="52">
+                            <Frame Style="{StaticResource PlayerCircle}">
+                                <Label Text="{Binding State.P1}" Style="{StaticResource PlayerCircleLabel}" />
+                            </Frame>
+
+                            <Label Style="{StaticResource ServeBall}"
+                                   IsVisible="{Binding State.ShowHomeServeBall}"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Start"
+                                   Margin="0,-6,-6,0" />            
+                        </Grid>
+
+                    </Grid>
+                </Grid>
+
+            </Border>
+        </Grid>
+
+
+        <Border Grid.Row="1"
+                BackgroundColor="#2C2C2C"
+                StrokeShape="RoundRectangle 18"
+                Padding="18,12"
+                HeightRequest="130">
+
+            <Grid ColumnDefinitions="*,Auto,*"
+                  ColumnSpacing="18"
+                  VerticalOptions="Center">
+
+                <Grid Grid.Column="0"
+                      RowDefinitions="Auto,Auto"
+                      RowSpacing="10"
+                      VerticalOptions="Center"
+                      HorizontalOptions="Start">
+
+                    <Button Text="Sub"
+                            Command="{Binding OpenSubsCommand}"
+                            IsEnabled="{Binding State.CanSub}"
+                            HeightRequest="34"
+                            WidthRequest="66"
+                            CornerRadius="10"
+                            BackgroundColor="#3A3A3A"
+                            TextColor="White"
+                            HorizontalOptions="Start">
+                        <Button.Triggers>
+                            <Trigger TargetType="Button" Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </Button.Triggers>
+                    </Button>
+
+                    <HorizontalStackLayout Grid.Row="1"
+                                           Spacing="10"
+                                           HorizontalOptions="Start"
+                                           VerticalOptions="Center">
+
+                        <Grid WidthRequest="26" HeightRequest="26">
+                            <Frame CornerRadius="13" BackgroundColor="#EDEDED" Padding="0" HasShadow="False"/>
+                            <Label Text="✕"
+                                   FontSize="16"
+                                   TextColor="#2C2C2C"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"
+                                   IsVisible="{Binding State.SubUsed1}" />
+                        </Grid>
+
+                        <Grid WidthRequest="26" HeightRequest="26">
+                            <Frame CornerRadius="13" BackgroundColor="#EDEDED" Padding="0" HasShadow="False"/>
+                            <Label Text="✕"
+                                   FontSize="16"
+                                   TextColor="#2C2C2C"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"
+                                   IsVisible="{Binding State.SubUsed2}" />
+                        </Grid>
+
+                        <Grid WidthRequest="26" HeightRequest="26">
+                            <Frame CornerRadius="13" BackgroundColor="#EDEDED" Padding="0" HasShadow="False"/>
+                            <Label Text="✕"
+                                   FontSize="16"
+                                   TextColor="#2C2C2C"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"
+                                   IsVisible="{Binding State.SubUsed3}" />
+                        </Grid>
+                    </HorizontalStackLayout>
+                </Grid>
+
+
+                <VerticalStackLayout Grid.Column="1"
+                                     HorizontalOptions="Center"
+                                     VerticalOptions="Center"
+                                     Spacing="6">
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                        <Label Text="{Binding State.TeamScore}"
+                               FontSize="40"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               VerticalTextAlignment="Center"/>
+                        <Label Text=":"
+                               FontSize="40"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               VerticalTextAlignment="Center"/>
+                        <Label Text="{Binding State.EnemyScore}"
+                               FontSize="40"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               VerticalTextAlignment="Center"/>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                        <Button Text="Point"
+                                Command="{Binding WinPointCommand}"
+                                HeightRequest="38"
+                                WidthRequest="50"
+                                FontSize="12"
+                                CornerRadius="8"
+                                BackgroundColor="#EDEDED"
+                                TextColor="#1B1B1B"
+                                Padding="0"/>
+
+                        <Button Text="Point"
+                                Command="{Binding LosePointCommand}"
+                                HeightRequest="38"
+                                WidthRequest="50"
+                                FontSize="12"
+                                CornerRadius="8"
+                                BackgroundColor="#EDEDED"
+                                TextColor="#1B1B1B"
+                                Padding="0"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+                <Grid Grid.Column="2"
+                      RowDefinitions="Auto,Auto"
+                      RowSpacing="10"
+                      VerticalOptions="Center"
+                      HorizontalOptions="End">
+
+                    <Button Text="Time outs"
+                            Command="{Binding TimeoutCommand}"
+                            IsEnabled="{Binding State.CanTimeout}"
+                            BackgroundColor="#3A3A3A"
+                            TextColor="White"
+                            HeightRequest="34"
+                            CornerRadius="10"
+                            Padding="10,0">
+                        <Button.Triggers>
+                            <Trigger TargetType="Button" Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </Button.Triggers>
+                    </Button>
+
+                    <HorizontalStackLayout Grid.Row="1"
+                                           Spacing="14"
+                                           HorizontalOptions="End"
+                                           VerticalOptions="Center">
+
+                        <Grid WidthRequest="30" HeightRequest="30">
+                            <Frame CornerRadius="15" BackgroundColor="#EDEDED" Padding="0" HasShadow="False"/>
+                            <Label Text="✕"
+                                   FontSize="18"
+                                   TextColor="#2C2C2C"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"
+                                   IsVisible="{Binding State.TimeoutUsed1}" />
+                        </Grid>
+
+                        <Grid WidthRequest="30" HeightRequest="30">
+                            <Frame CornerRadius="15" BackgroundColor="#EDEDED" Padding="0" HasShadow="False"/>
+                            <Label Text="✕"
+                                   FontSize="18"
+                                   TextColor="#2C2C2C"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"
+                                   IsVisible="{Binding State.TimeoutUsed2}" />
+                        </Grid>
+
+                    </HorizontalStackLayout>
+                </Grid>
+
+            </Grid>
+        </Border>
+
+        <Grid Grid.RowSpan="2"
+              IsVisible="{Binding State.IsTimeoutActive}"
+              BackgroundColor="#80000000"
+              InputTransparent="False">
+
+            <Border BackgroundColor="#2C2C2C"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="20"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label Text="Timeout"
+                           TextColor="White"
+                           FontSize="28"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label Text="{Binding State.TimeoutSecondsRemaining, StringFormat='{0}s'}"
+                           TextColor="White"
+                           FontSize="48"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentPage>

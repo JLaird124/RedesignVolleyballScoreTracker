@@ -1,0 +1,257 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        x:Class="VolleyballGameManager.src.view.AddPlayerPage"
+        Shell.NavBarIsVisible="False"
+        BackgroundColor="#0E6F67">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <Style x:Key="WhiteOutlineBorder" TargetType="Border">
+                <Setter Property="Stroke" Value="White"/>
+                <Setter Property="StrokeThickness" Value="2"/>
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="10"/>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="BackgroundColor" Value="Transparent"/>
+                <Setter Property="Padding" Value="10,8"/>
+            </Style>
+
+            <Style x:Key="OutlinedEntry" TargetType="Entry">
+                <Setter Property="BackgroundColor" Value="Transparent"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="PlaceholderColor" Value="#D2E7E5"/>
+                <Setter Property="FontSize" Value="14"/>
+            </Style>
+
+            <Style x:Key="ChipRadio" TargetType="RadioButton">
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="BackgroundColor" Value="Transparent"/>
+                <Setter Property="ControlTemplate">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Border Style="{StaticResource WhiteOutlineBorder}"
+                            Padding="14,10"
+                            StrokeThickness="2">
+                                <Label Text="{TemplateBinding Content}"
+                                TextColor="White"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="SubmitButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="TextColor" Value="#6B6F73"/>
+                <Setter Property="CornerRadius" Value="10"/>
+                <Setter Property="HeightRequest" Value="44"/>
+                <Setter Property="WidthRequest" Value="160"/>
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid>
+
+        <ScrollView ZIndex="0">
+            <Grid Padding="18"
+            RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,* ,Auto"
+            RowSpacing="14">
+
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                    <BoxView Opacity="0"/>
+
+                    <Label Grid.Column="1"
+                    Text="≡"
+                    FontSize="28"
+                    TextColor="White"
+                    VerticalOptions="Start"
+                    HorizontalOptions="End"
+                    Margin="0,6,6,0">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnBurgerTapped"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+
+                <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="14">
+                    <Border Style="{StaticResource WhiteOutlineBorder}">
+                        <Entry Style="{StaticResource OutlinedEntry}"
+                        Placeholder="First Name"
+                        Text="{Binding FirstName}" />
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource WhiteOutlineBorder}">
+                        <Entry Style="{StaticResource OutlinedEntry}"
+                        Placeholder="Second Name"
+                        Text="{Binding LastName}" />
+                    </Border>
+                </Grid>
+
+                <Border Grid.Row="2"
+                Style="{StaticResource WhiteOutlineBorder}"
+                HorizontalOptions="Start"
+                WidthRequest="160">
+                    <Entry Style="{StaticResource OutlinedEntry}"
+                    Placeholder="Jersey Num"
+                    Keyboard="Numeric"
+                    Text="{Binding PlayerNumberText}" />
+                </Border>
+
+                <HorizontalStackLayout Grid.Row="3" Spacing="10">
+                    <RadioButton Content="AU" GroupName="pos" Style="{StaticResource ChipRadio}" IsChecked="{Binding IsAU}" />
+                    <RadioButton Content="MB" GroupName="pos" Style="{StaticResource ChipRadio}" IsChecked="{Binding IsMB}" />
+                    <RadioButton Content="ZU" GroupName="pos" Style="{StaticResource ChipRadio}" IsChecked="{Binding IsZ}" />
+                    <RadioButton Content="Dia" GroupName="pos" Style="{StaticResource ChipRadio}" IsChecked="{Binding IsDia}" />
+                    <RadioButton Content="L"  GroupName="pos" Style="{StaticResource ChipRadio}" IsChecked="{Binding IsL}" />
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Grid.Row="4" Spacing="12" VerticalOptions="Center">
+                    <Label Text="Yes" TextColor="White" VerticalTextAlignment="Center"/>
+
+                    <Switch IsToggled="{Binding IsCaptain}"
+                    OnColor="White"
+                    ThumbColor="#0E6F67"/>
+
+                    <Label Text="NO" TextColor="White" VerticalTextAlignment="Center"/>
+                    <Label Text="Captain?" TextColor="White" VerticalTextAlignment="Center" Margin="6,0,0,0"/>
+                </HorizontalStackLayout>
+
+                <Border Grid.Row="5"
+                Style="{StaticResource WhiteOutlineBorder}"
+                Padding="12"
+                HeightRequest="220">
+                    <Grid RowDefinitions="Auto,*" RowSpacing="8">
+                        <Label Text="Medical Info"
+                        TextColor="White"
+                        FontAttributes="Bold"/>
+
+                        <Editor Grid.Row="1"
+                        Text="{Binding MedicalInfo}"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        Placeholder="Enter medical notes…"
+                        PlaceholderColor="#D2E7E5"
+                        AutoSize="TextChanges"/>
+                    </Grid>
+                </Border>
+
+                <Label Grid.Row="6"
+                Text="{Binding ErrorMessage}"
+                TextColor="#FFB4B4"
+                FontAttributes="Bold"/>
+
+                <Button Grid.Row="8"
+                Text="Submit"
+                Style="{StaticResource SubmitButtonStyle}"
+                Command="{Binding SaveCommand}"
+                HorizontalOptions="Start"/>
+            </Grid>
+        </ScrollView>
+
+        <BoxView x:Name="Scrim"
+    ZIndex="-5"
+    BackgroundColor="Black"
+    Opacity="0"
+    IsVisible="False"
+    InputTransparent="True">
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnScrimTapped"/>
+            </BoxView.GestureRecognizers>
+        </BoxView>
+
+        <Grid x:Name="Drawer"
+ZIndex="-10"
+WidthRequest="320"
+BackgroundColor="#3AA79A"
+IsVisible="False"
+InputTransparent="True"
+Padding="18"
+RowDefinitions="Auto,Auto,*,Auto"
+RowSpacing="14">
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Select Players"
+        FontSize="22"
+        FontAttributes="Bold"
+        TextColor="White"/>
+
+                <Label Grid.Column="1"
+        Text="✕"
+        FontSize="20"
+        TextColor="White"
+        HorizontalOptions="End">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBurgerTapped"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+
+            <Label Grid.Row="1"
+    Text="{Binding ErrorMessage}"
+    TextColor="#FFB4B4"
+    FontAttributes="Bold"/>
+
+            <CollectionView Grid.Row="2"
+            ItemsSource="{Binding Players}"
+            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="#3AA79A"
+                Padding="10,12"
+                Margin="0,0,0,10">
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                    ColumnSpacing="12">
+
+                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                            VerticalOptions="Center"/>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding FullName}"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="White"/>
+                                    <Label Text="{Binding Position}"
+                            FontSize="12"
+                            TextColor="White"
+                            Opacity="0.9"/>
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="2"
+                        Text="{Binding PlayerNumber}"
+                        FontSize="22"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        VerticalTextAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Grid Grid.Row="3" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Label Text="{Binding SelectedCount, StringFormat='Selected: {0}/8'}"
+        TextColor="White"
+        FontAttributes="Bold"
+        VerticalTextAlignment="Center"/>
+
+                <Button Grid.Column="1"
+        Text="Start Match"
+        Command="{Binding StartMatchCommand}"
+        HeightRequest="44"
+        CornerRadius="10"
+        BackgroundColor="White"
+        TextColor="#2D2F31"/>
+            </Grid>
+        </Grid>
+
+    </Grid>
+</ContentPage>
